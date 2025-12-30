@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <input id="input" value="a b">
+    <button onclick="run()">Run</button>
+    <div id="result"></div>
+    
+    <script>
+        function run() {
+            const args = document.getElementById('input').value.split(' ');
+            const result = args[0] ? 'Hello-' + args.join('-') : 'Hello';
+            document.getElementById('result').textContent = result;
+        }
+        run(); 
+    </script>
+</body>
+</html>

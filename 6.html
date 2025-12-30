@@ -1,0 +1,23 @@
+<html>
+<body>
+    <button onclick="test()">run</button>
+    <div id="result"></div>
+    
+    <script>
+        function test() {
+            let result = document.getElementById('result');
+            result.innerHTML = 'Start<br>';
+            
+            setTimeout(() => {
+                result.innerHTML += 'File read complete<br>';
+                
+                setTimeout(() => {
+                    result.innerHTML += 'afterread<br>';
+                }, 0);
+            }, 50);
+            
+            result.innerHTML += 'End of synchronous code<br>';
+        }
+    </script>
+</body>
+</html>

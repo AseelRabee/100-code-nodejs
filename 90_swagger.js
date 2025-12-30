@@ -1,0 +1,1 @@
+app.use('/docs', swaggerUi.serve, swaggerUi.setup(spec));

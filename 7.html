@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>readFileSync vs readFile Comparison</h2>
+    
+    <div>
+        <label>File content:</label><br>
+        <textarea id="fileContent" rows="4" cols="50">Hello World!
+This is a test file.
+Compare readFileSync vs readFile.</textarea>
+    </div>
+    
+    <button onclick="simulateSync()">Sync Read (Blocking)</button>
+    <button onclick="simulateAsync()">Async Read (Non-blocking)</button>
+    <button onclick="addText()">Add Text (Test Responsiveness)</button>
+    
+    <div id="output" style="margin-top:20px; padding:10px; background:#f5f5f5; min-height:100px;"></div>
+    
+    <script>
+        let virtualFile = '';
+        
+        function updateFile() {
+            virtualFile = document.getElementById('fileContent').value;
+        }
+        
+        function log(msg) {
+            const output = document.getElementById('output');
+            output.innerHTML += msg + '<br>';
+        }
+        
+        function clearLog() {
+            document.getElementById('output').innerHTML = '';
+        }
+        
+        function simulateSync() {
+            clearLog();
+            updateFile();
+            
+            log('Starting SYNC read...');
+            
+            const start = Date.now();
+            while (Date.now() - start < 2000) {}
+            
+            const byteCount = new TextEncoder().encode(virtualFile).length;
+            log(`SYNC: ${byteCount} bytes`);
+            log('SYNC read completed (blocked for 2 seconds)');
+        }
+        
+        function simulateAsync() {
+            clearLog();
+            updateFile();
+            
+            log('Starting ASYNC read...');
+            log('You can click other buttons while waiting!');
+            
+            setTimeout(() => {
+                const byteCount = new TextEncoder().encode(virtualFile).length;
+                log(`ASYNC: ${byteCount} bytes`);
+                log('ASYNC read completed');
+            }, 2000);
+        }
+        
+        function addText() {
+            log('Button worked! Page is responsive.');
+        }
+        
+        window.onload = updateFile;
+    </script>
+</body>
+</html>

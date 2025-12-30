@@ -1,0 +1,55 @@
+<html>
+<body>
+
+<button onclick="writeFile()">Write "Hello"</button>
+<button onclick="appendFile()">Append " World"</button>
+<button onclick="readFile()">Read File</button>
+<button onclick="clearFile()">Clear File</button>
+
+<div id="result" style="margin-top:20px; border:1px solid #ccc; padding:10px; min-height:100px;"></div>
+
+<script>
+let fileContent = "";
+
+function show(msg) {
+    document.getElementById("result").innerHTML += msg + "<br>";
+}
+
+function clearResult() {
+    document.getElementById("result").innerHTML = "";
+}
+
+function writeFile() {
+    clearResult();
+    fileContent = "Hello";
+    show("Hello");
+}
+
+function appendFile() {
+    if (fileContent === "") {
+        show("File is empty. Write first.");
+        return;
+    }
+    fileContent += " World";
+    show("World");
+    show("Current: " + fileContent);
+}
+
+function readFile() {
+    clearResult();
+    if (fileContent === "") {
+        show(" File is empty");
+    } else {
+        show(" File content: " + fileContent);
+    }
+}
+
+function clearFile() {
+    fileContent = "";
+    clearResult();
+    show(" File cleared");
+}
+</script>
+
+</body>
+</html>

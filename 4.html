@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>Simulate process.env</h2>
+    
+    <div>
+        <label>Enter PORT value:</label>
+        <input type="text" id="portInput" placeholder="Leave empty for default">
+        <button onclick="simulateEnv()">Run</button>
+    </div>
+    
+    <div id="output"></div>
+    
+    <script>
+        function simulateEnv() {
+            const userInput = document.getElementById('portInput').value;
+            const envPort = userInput || undefined; 
+            
+            const PORT = envPort || 3000;
+            
+            document.getElementById('output').innerHTML = `
+                <h3>Result:</h3>
+                <p>process.env.PORT = ${envPort === undefined ? 'undefined' : envPort}</p>
+                <p>Final PORT = ${PORT}</p>
+                <p><strong>Listening on :${PORT}</strong></p>
+            `;
+        }
+        
+        simulateEnv();
+    </script>
+</body>
+</html>

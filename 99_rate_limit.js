@@ -1,0 +1,1 @@
+if (++count > 10) res.status(429).send('Too Many Requests');
